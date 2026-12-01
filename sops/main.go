@@ -37,7 +37,7 @@ type Sops struct {
 func New() *Sops {
 	return &Sops{
 		SopsVersion:     "3.13.3",
-		AgeVersion:      "1.3.2",
+		AgeVersion:      "1.4.0",
 		SshToAgeVersion: "1.3.0",
 	}
 }

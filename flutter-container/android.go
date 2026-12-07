@@ -14,9 +14,9 @@ func androidBase(platform dagger.Platform, flutterVersion, androidVersion string
 		WithEnvVariable("PATH", androidHome+"/cmdline-tools/latest/bin:"+androidHome+"/platform-tools:"+
 			flutterHome+"/bin:"+flutterHome+"/bin/cache/dart-sdk/bin:/root/.pub-cache/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin").
 		WithExec([]string{"sh", "-c",
-			// Download Android cmdline-tools by scraping the current URL from developer.android.com
-			`command_line_tools_url="$(curl -s https://developer.android.com/studio/ | grep -o 'https://dl.google.com/android/repository/commandlinetools-linux-[0-9]*_latest.zip')"` +
-				` && wget -q "$command_line_tools_url" -O android-cmdline-tools.zip` +
+			// Latest Android cmdline-tools (sdkmanager/avdmanager only); the SDK packages for
+			// AndroidVersion are installed explicitly below and in the emulator stage.
+			`wget -q https://dl.google.com/android/repository/commandlinetools-linux_latest.zip -O android-cmdline-tools.zip` +
 				` && mkdir -p ` + androidHome + `/cmdline-tools/` +
 				` && unzip -q android-cmdline-tools.zip -d ` + androidHome + `/cmdline-tools/` +
 				` && mv ` + androidHome + `/cmdline-tools/cmdline-tools ` + androidHome + `/cmdline-tools/latest` +

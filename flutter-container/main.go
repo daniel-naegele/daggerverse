@@ -35,7 +35,7 @@ type FlutterContainer struct {
 
 func New() *FlutterContainer {
 	return &FlutterContainer{
-		FlutterVersion: "3.50.2",
+		FlutterVersion: "3.50.3",
 		AndroidVersion: defaultAndroidVersion,
 	}
 }

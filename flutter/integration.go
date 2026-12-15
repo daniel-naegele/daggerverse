@@ -99,7 +99,7 @@ while :; do
   if [ "$status" -eq 124 ] || [ "$status" -eq 137 ]; then
     echo "flutter test timed out after ${test_timeout}s" >&2
     infra=true
-  elif grep -qE "Failed to start Dart Development Service|Service has disappeared|No tests ran|device offline|Lost connection to device|Unable to connect to VM service|The log reader stopped unexpectedly|ProcessException" "$tlog"; then
+  elif grep -qE "Failed to start Dart Development Service|Service has disappeared|No tests ran|device offline|Lost connection to device|Unable to connect to VM service|Connecting to the VM Service timed out|The log reader stopped unexpectedly|ProcessException" "$tlog"; then
     infra=true
   elif [ "$(adb -s "$serial" get-state 2>/dev/null)" != "device" ]; then
     # e.g. "Unable to start the app on the device" after adb lost the device.

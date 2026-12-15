@@ -13,6 +13,10 @@ serial="emulator-${port}"
 start="$(date +%s)"
 deadline=$((start + boot_timeout))
 
+# A device that dropped to "offline" (e.g. after adbd restarted) does not come
+# back by itself; wait-for-device would then hang until the timeout.
+adb reconnect offline >/dev/null 2>&1 || true
+
 if ! timeout "${boot_timeout}" adb -s "${serial}" wait-for-device; then
   echo "android-wait-for-emulator: timeout after ${boot_timeout}s waiting for ${serial} to appear" >&2
   exit 1

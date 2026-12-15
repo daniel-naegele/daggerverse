@@ -50,7 +50,7 @@ func androidBase(platform dagger.Platform, flutterVersion, androidVersion string
 const sdkmanagerLauncher = `#!/bin/sh
 APP_HOME="$(cd "$(dirname "$0")/.." && pwd)"
 CLASSPATH="$(find "$APP_HOME/lib" -name '*.jar' | sort | tr '\n' ':')"
-exec java -Dcom.android.sdkmanager.toolsdir="$APP_HOME" -cp "$CLASSPATH" \
+exec java -Dcom.android.sdklib.toolsdir="$APP_HOME" -cp "$CLASSPATH" \
   com.android.sdklib.tool.sdkmanager.SdkManagerCli "$@"
 `
 

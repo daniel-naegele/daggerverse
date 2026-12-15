@@ -14,14 +14,17 @@ func androidBase(platform dagger.Platform, flutterVersion, androidVersion string
 		WithEnvVariable("PATH", androidHome+"/cmdline-tools/latest/bin:"+androidHome+"/platform-tools:"+
 			flutterHome+"/bin:"+flutterHome+"/bin/cache/dart-sdk/bin:/root/.pub-cache/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin").
 		WithExec([]string{"sh", "-c",
-			// Latest Android cmdline-tools (sdkmanager/avdmanager only); the SDK packages for
-			// AndroidVersion are installed explicitly below and in the emulator stage.
+			// Latest Android cmdline-tools (sdkmanager is replaced by sdkmanagerLauncher below);
+			// the SDK packages for AndroidVersion are installed explicitly below and in the
+			// emulator stage.
 			`wget -q https://dl.google.com/android/repository/commandlinetools-linux_latest.zip -O android-cmdline-tools.zip` +
 				` && mkdir -p ` + androidHome + `/cmdline-tools/` +
 				` && unzip -q android-cmdline-tools.zip -d ` + androidHome + `/cmdline-tools/` +
 				` && mv ` + androidHome + `/cmdline-tools/cmdline-tools ` + androidHome + `/cmdline-tools/latest` +
 				` && rm android-cmdline-tools.zip`,
 		}).
+		WithNewFile(androidHome+"/cmdline-tools/latest/bin/sdkmanager", sdkmanagerLauncher,
+			dagger.ContainerWithNewFileOpts{Permissions: 0o755}).
 		WithExec([]string{"sh", "-c",
 			` yes | sdkmanager --licenses` +
 				` && mkdir -p /root/.android` +
@@ -39,6 +42,17 @@ func androidBase(platform dagger.Platform, flutterVersion, androidVersion string
 				` && flutter precache --android`,
 		})
 }
+
+// sdkmanagerLauncher replaces bin/sdkmanager of the cmdline-tools. Since cmdline-tools
+// 24.0 it is a shim around the new `android` CLI, which is shipped for linux x86-64
+// only (exit 127 on arm64). The Java SdkManagerCli it used to start is still in lib/
+// (sdklib/tools.sdklib.jar), so run that directly: same tool on both architectures.
+const sdkmanagerLauncher = `#!/bin/sh
+APP_HOME="$(cd "$(dirname "$0")/.." && pwd)"
+CLASSPATH="$(find "$APP_HOME/lib" -name '*.jar' | sort | tr '\n' ':')"
+exec java -Dcom.android.sdkmanager.toolsdir="$APP_HOME" -cp "$CLASSPATH" \
+  com.android.sdklib.tool.sdkmanager.SdkManagerCli "$@"
+`
 
 // sdkPackages lists the SDK platform and build-tools for androidVersion and for
 // defaultAndroidVersion. The latter is what the Flutter Gradle plugin compiles

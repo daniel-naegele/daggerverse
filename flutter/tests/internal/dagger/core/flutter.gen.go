@@ -481,52 +481,52 @@ type FlutterIntegrationTestOpts struct {
 	//
 	//
 	// Default: "integration_test"
-	Target string // flutter (../../../../../flutter/integration.go:146:2)
+	Target string // flutter (../../../../../flutter/integration.go:151:2)
 	//
 	// Product flavor to build.
 	//
-	Flavor string // flutter (../../../../../flutter/integration.go:149:2)
+	Flavor string // flutter (../../../../../flutter/integration.go:154:2)
 	//
 	// Compile-time constants as KEY=VALUE, passed as --dart-define.
 	//
-	DartDefines []string // flutter (../../../../../flutter/integration.go:152:2)
+	DartDefines []string // flutter (../../../../../flutter/integration.go:157:2)
 	//
 	// Seconds to wait for the emulator to finish booting.
 	//
 	//
 	// Default: 300
-	BootTimeout int // flutter (../../../../../flutter/integration.go:156:2)
+	BootTimeout int // flutter (../../../../../flutter/integration.go:161:2)
 	//
 	// Seconds after which one flutter test attempt is aborted.
 	//
 	//
 	// Default: 600
-	TestTimeout int // flutter (../../../../../flutter/integration.go:160:2)
+	TestTimeout int // flutter (../../../../../flutter/integration.go:165:2)
 	//
 	// Total flutter test attempts; only infrastructure failures (lost VM service,
 	// device offline, timeout) are retried, never failing tests.
 	//
 	//
 	// Default: 3
-	Attempts int // flutter (../../../../../flutter/integration.go:165:2)
+	Attempts int // flutter (../../../../../flutter/integration.go:170:2)
 	//
 	// Run flutter test with -v (verbose tool logs).
 	//
-	FlutterVerbose bool // flutter (../../../../../flutter/integration.go:168:2)
+	FlutterVerbose bool // flutter (../../../../../flutter/integration.go:173:2)
 	//
 	// Fail if KVM acceleration is unavailable instead of using the software emulator.
 	//
 	//
 	// Default: true
-	RequireKvm bool // flutter (../../../../../flutter/integration.go:172:2)
+	RequireKvm bool // flutter (../../../../../flutter/integration.go:177:2)
 	//
 	// Return the reports even when tests fail.
 	//
-	IgnoreFailures bool // flutter (../../../../../flutter/integration.go:175:2)
+	IgnoreFailures bool // flutter (../../../../../flutter/integration.go:180:2)
 	//
 	// Pre-built emulator image to use instead of building one (e.g. ghcr.io/daniel-naegele/flutter:<version>-emulator).
 	//
-	EmulatorImage *Container // flutter (../../../../../flutter/integration.go:178:2)
+	EmulatorImage *Container // flutter (../../../../../flutter/integration.go:183:2)
 }
 
 // IntegrationTest runs integration tests (flutter test integration_test) on an
@@ -544,7 +544,7 @@ type FlutterIntegrationTestOpts struct {
 //
 // Returns a reports directory with integration-test-results.json, junit.xml,
 // accel-check.txt, boot.txt (boot time, accel on/off, API level) and emulator.log.
-func (r *Flutter) IntegrationTest(project *Directory, opts ...FlutterIntegrationTestOpts) *Directory { // flutter (../../../../../flutter/integration.go:138:1)
+func (r *Flutter) IntegrationTest(project *Directory, opts ...FlutterIntegrationTestOpts) *Directory { // flutter (../../../../../flutter/integration.go:143:1)
 	assertNotNil("project", project)
 	q := r.query.Select("integrationTest")
 	for i := len(opts) - 1; i >= 0; i-- {

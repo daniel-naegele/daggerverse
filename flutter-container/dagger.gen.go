@@ -385,8 +385,8 @@ func invoke(ctx context.Context, parentJSON []byte, parentName string, fnName st
 						dag.Function("Android",
 							dag.TypeDef().WithObject("Container")).
 							WithDescription("Android returns a container with the Flutter SDK and Android tools installed.\nWhen platform is not specified, the engine's native platform is used.").
-							WithSourceMap(dag.SourceMap("android.go", 61, 1)).
-							WithArg("platform", dag.TypeDef().WithScalar("Platform").WithOptional(true), dagger.FunctionWithArgOpts{SourceMap: dag.SourceMap("android.go", 63, 2)})).
+							WithSourceMap(dag.SourceMap("android.go", 75, 1)).
+							WithArg("platform", dag.TypeDef().WithScalar("Platform").WithOptional(true), dagger.FunctionWithArgOpts{SourceMap: dag.SourceMap("android.go", 77, 2)})).
 					WithFunction(
 						dag.Function("Emulator",
 							dag.TypeDef().WithObject("Container")).

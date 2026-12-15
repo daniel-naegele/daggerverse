@@ -48,12 +48,12 @@ func (r *FlutterContainer) withLoadedID(q *querybuilder.Selection, id ID) *Flutt
 
 // FlutterContainerAndroidOpts contains options for FlutterContainer.Android
 type FlutterContainerAndroidOpts struct {
-	Platform Platform // flutter-container (../../../../flutter-container/android.go:63:2)
+	Platform Platform // flutter-container (../../../../flutter-container/android.go:77:2)
 }
 
 // Android returns a container with the Flutter SDK and Android tools installed.
 // When platform is not specified, the engine's native platform is used.
-func (r *FlutterContainer) Android(opts ...FlutterContainerAndroidOpts) *Container { // flutter-container (../../../../flutter-container/android.go:61:1)
+func (r *FlutterContainer) Android(opts ...FlutterContainerAndroidOpts) *Container { // flutter-container (../../../../flutter-container/android.go:75:1)
 	q := r.query.Select("android")
 	for i := len(opts) - 1; i >= 0; i-- {
 		// `platform` optional argument
